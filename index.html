@@ -1,0 +1,591 @@
+<title>دليل كتابة سيرتك — ATS CV Bot</title>
+
+<style>
+  :root {
+    /* ورق مكتبي بارد قليلاً، لا كريمي */
+    --paper: #F4F6F8;
+    --card: #FFFFFF;
+    --ink: #151A24;
+    --slate: #5C6678;
+    --line: #DDE2E8;
+
+    /* اللون الوحيد الجريء: قلم التظليل. ما يجده الـ ATS يُعلَّم به */
+    --mark: #E3A23A;
+    --mark-soft: #FBEAC9;
+
+    /* دلالية، مستقلة عن لون التمييز */
+    --weak: #A8453E;
+    --weak-bg: #F9EBEA;
+    --strong: #2C7457;
+    --strong-bg: #E7F2EC;
+
+    --radius: 10px;
+    --measure: 34rem;
+
+    --sans: system-ui, -apple-system, "Segoe UI", "Noto Naskh Arabic",
+            "Geeza Pro", Tahoma, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10141C;
+      --card: #171D28;
+      --ink: #E7EAF0;
+      --slate: #98A2B3;
+      --line: #262E3B;
+      --mark: #E9B25A;
+      --mark-soft: #3A2E17;
+      --weak: #E08880;
+      --weak-bg: #2B1A19;
+      --strong: #6FBF97;
+      --strong-bg: #14261E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #10141C;
+    --card: #171D28;
+    --ink: #E7EAF0;
+    --slate: #98A2B3;
+    --line: #262E3B;
+    --mark: #E9B25A;
+    --mark-soft: #3A2E17;
+    --weak: #E08880;
+    --weak-bg: #2B1A19;
+    --strong: #6FBF97;
+    --strong-bg: #14261E;
+  }
+  :root[data-theme="light"] {
+    --paper: #F4F6F8;
+    --card: #FFFFFF;
+    --ink: #151A24;
+    --slate: #5C6678;
+    --line: #DDE2E8;
+    --mark: #E3A23A;
+    --mark-soft: #FBEAC9;
+    --weak: #A8453E;
+    --weak-bg: #F9EBEA;
+    --strong: #2C7457;
+    --strong-bg: #E7F2EC;
+  }
+
+  * { box-sizing: border-box; }
+
+  .page {
+    direction: rtl;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.75;
+    margin: 0;
+    padding: 0 1.25rem 5rem;
+  }
+
+  .wrap {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+
+  .prose { max-width: var(--measure); }
+
+  /* ── الافتتاحية ─────────────────────────────────────── */
+  .hero {
+    padding: 4.5rem 0 3rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: 0.04em;
+    margin: 0 0 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 1.5rem;
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--slate);
+    max-width: var(--measure);
+    margin: 0;
+  }
+
+  /* قلم التظليل — التوقيع البصري للصفحة */
+  .mark {
+    background: linear-gradient(
+      to top, var(--mark-soft) 0 42%, transparent 42% 100%
+    );
+    padding: 0 0.15em;
+    font-weight: 700;
+    color: inherit;
+  }
+
+  /* ── الأقسام ────────────────────────────────────────── */
+  section { padding: 3.25rem 0 0; }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.4;
+    text-wrap: balance;
+    margin: 0 0 0.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  h2::before {
+    content: "";
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--mark);
+    flex: none;
+    transform: translateY(-0.15em);
+  }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+  }
+  p { margin: 0 0 1rem; }
+  .sub {
+    color: var(--slate);
+    max-width: var(--measure);
+    margin: 0 0 1.75rem;
+  }
+
+  /* ── بطاقة المقارنة: ما كتبته ← ما يطلع ─────────────── */
+  .compare {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 0 0 1.5rem;
+  }
+  @media (min-width: 44rem) {
+    .compare { grid-template-columns: 1fr 1fr; }
+  }
+  .cell {
+    background: var(--card);
+    padding: 1.1rem 1.25rem 1.25rem;
+    min-width: 0;
+  }
+  .cell-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .cell-label::before {
+    content: "";
+    width: 1.4rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+  .in .cell-label { color: var(--slate); }
+  .out-weak .cell-label { color: var(--weak); }
+  .out-strong .cell-label { color: var(--strong); }
+  .out-weak { background: var(--weak-bg); }
+  .out-strong { background: var(--strong-bg); }
+
+  .typed {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0;
+  }
+  .result {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin: 0;
+  }
+  .result strong { font-weight: 800; }
+  .result ul { margin: 0.35rem 0 0; padding-inline-start: 1.1rem; }
+  .result li { margin: 0.15rem 0; }
+
+  .why {
+    font-size: 0.9rem;
+    color: var(--slate);
+    border-inline-start: 2px solid var(--mark);
+    padding-inline-start: 0.85rem;
+    margin: 0 0 2.5rem;
+    max-width: var(--measure);
+  }
+
+  /* ── الخطوات ───────────────────────────────────────── */
+  .steps {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+  }
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--mark);
+    background: var(--mark-soft);
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .steps b { display: block; font-weight: 700; }
+  .steps span { color: var(--slate); font-size: 0.95rem; }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.87em;
+    background: var(--mark-soft);
+    color: var(--ink);
+    padding: 0.12em 0.4em;
+    border-radius: 5px;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  /* ── قائمة الأوامر ─────────────────────────────────── */
+  .cmds {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .cmds { grid-template-columns: repeat(2, 1fr); }
+  }
+  .cmds li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.6rem 0.85rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .cmds span { color: var(--slate); }
+
+  /* ── تنبيهات ───────────────────────────────────────── */
+  .note {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--mark);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin: 0 0 1.5rem;
+    max-width: var(--measure);
+  }
+  .note p:last-child { margin: 0; }
+  .note b { font-weight: 800; }
+
+  /* ── قائمة الأخطاء ─────────────────────────────────── */
+  .mistakes { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+  .mistakes li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    max-width: var(--measure);
+  }
+  .mistakes li::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.62em;
+    border-radius: 2px;
+    background: var(--weak);
+    flex: none;
+  }
+  .mistakes b { font-weight: 700; }
+  .mistakes span { color: var(--slate); }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--slate);
+    font-size: 0.9rem;
+    max-width: var(--measure);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .steps li, .cmds li { transition: border-color 0.18s ease; }
+    .steps li:hover, .cmds li:hover { border-color: var(--mark); }
+  }
+</style>
+
+<div class="page">
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">دليل الاستخدام — ATS CV Bot</p>
+    <h1>البوت ما يخترع. <span class="mark">اللي تكتبه هو اللي يطلع.</span></h1>
+    <p class="lede">
+      أكثر سبب لسيرة ذاتية ضعيفة من البوت هو مدخلات ناقصة، لا خطأ في البوت.
+      هذي الصفحة تعلّمك كيف تكتب بياناتك عشان تطلع سيرتك كاملة ومقروءة
+      بأنظمة التوظيف من أول مرة.
+    </p>
+  </header>
+
+  <section>
+    <h2>ابدأ من هنا</h2>
+    <p class="sub">أربع خطوات، وأول سيرة مجاناً.</p>
+    <ol class="steps">
+      <li>
+        <div>
+          <b>عبّي بياناتك</b>
+          <span>اكتب <code>/create_cv</code> وجاوب على الأسئلة. أو ارفع سيرتك القديمة بـ <code>/upload_cv</code> — يقرأ PDF و Word وحتى صورة أو نسخة ممسوحة ضوئياً.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>راجع قبل التوليد</b>
+          <span>البوت يعرض لك بياناتك. عدّل أي حقل ناقص — هنا تنقذ سيرتك، لا بعدها.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>استلم الـ PDF</b>
+          <span>سيرة بصفحة واحدة، بصيغة إنجليزية احترافية مهما كتبت بالعربي.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>خصّصها للوظيفة</b>
+          <span>ألصق الوصف الوظيفي، ثم <code>/match_score</code> يقول لك أي كلمات مفتاحية ناقصتك، و<code>/cover_letter</code> يكتب لك رسالة تقديم.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>القاعدة الوحيدة المهمة</h2>
+    <p class="sub">
+      البوت يعيد صياغة ما كتبته بلغة احترافية، ويرتّبه بشكل تقرؤه أنظمة
+      التوظيف. لكنه <b>لا يضيف حقائق من عنده</b> — لا تاريخاً، ولا رقماً،
+      ولا مهارة، ولا اسم جهة. وهذا مقصود: سيرة فيها معلومة ما قلتها هي سيرة
+      تكذب عليك بالمقابلة.
+    </p>
+
+    <div class="compare">
+      <div class="cell in">
+        <p class="cell-label">اللي كتبته</p>
+        <p class="typed">مشروع تخرج</p>
+      </div>
+      <div class="cell out-weak">
+        <p class="cell-label">اللي طلع</p>
+        <p class="result"><strong>مشروع تخرج</strong><br>
+          <span style="opacity:.65">— بس. عنوان بلا تفاصيل.</span></p>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="cell in">
+        <p class="cell-label">لو كتبته كذا</p>
+        <p class="typed">
+          مشروع تخرج: نظام حجز مواعيد للعيادات بـ Python و PostgreSQL،
+          اشتغلت فيه مع ٣ زملاء، وقلّل وقت الحجز من ١٠ دقايق إلى دقيقتين
+        </p>
+      </div>
+      <div class="cell out-strong">
+        <p class="cell-label">يطلع كذا</p>
+        <div class="result"><strong>Clinic Appointment Booking System</strong>
+          <ul>
+            <li>Built a booking platform using <strong>Python</strong> and <strong>PostgreSQL</strong> with a team of four.</li>
+            <li>Reduced booking time from 10 minutes to 2.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="why">
+      نفس المشروع، ونفس البوت. الفرق كله في المدخلات: الأدوات والفريق والرقم
+      كانت موجودة بالحالة الثانية، فظهرت. وما كان موجوداً بالأولى لم يُختلق.
+    </p>
+  </section>
+
+  <section>
+    <h2>اكتب التواريخ بالسنوات</h2>
+    <p class="sub">
+      «قبلها بسنة» أو «السنة الجاية» عبارات نسبية، والبوت لا يحوّلها لتواريخ —
+      لأن حساب تاريخ ليس نقلاً له، وتاريخ محسوب خطأً هو أول ما يُدقَّق عند
+      التوظيف.
+    </p>
+
+    <div class="compare">
+      <div class="cell in">
+        <p class="cell-label">بدل</p>
+        <p class="typed">اشتغلت بشركة نور ثلاث سنوات، وقبلها متدرب سنة</p>
+      </div>
+      <div class="cell in">
+        <p class="cell-label">اكتب</p>
+        <p class="typed">اشتغلت بشركة نور من ٢٠٢١ إلى ٢٠٢٤، ومتدرب بنفس الشركة من ٢٠٢٠ إلى ٢٠٢١</p>
+      </div>
+    </div>
+    <p class="why">
+      بلا سنوات، يظهر الدور بلا تواريخ إطلاقاً — وأنظمة التوظيف تحسب سنوات
+      خبرتك من هذي التواريخ.
+    </p>
+  </section>
+
+  <section>
+    <h2>سمِّ الأشياء بأسمائها</h2>
+    <p class="sub">ثلاثة حقول يحذفها البوت كاملة إذا لم تسمِّها، بدل أن يخمّنها:</p>
+
+    <div class="compare">
+      <div class="cell in">
+        <p class="cell-label">ناقص</p>
+        <p class="typed">
+          اشتغلت بشركة صغيرة بالتسويق<br>
+          <span style="color:var(--slate)">← بلا اسم الشركة، وبلا مسمّى وظيفي</span>
+        </p>
+      </div>
+      <div class="cell in">
+        <p class="cell-label">كامل</p>
+        <p class="typed">
+          أخصائي تسويق رقمي بشركة نون ميديا<br>
+          <span style="color:var(--slate)">← المسمّى + الجهة</span>
+        </p>
+      </div>
+    </div>
+
+    <ul class="mistakes">
+      <li><div><b>المسمّى الوظيفي</b> <span>— بدونه يظهر وصف عام بدل مسمّاك، وأنظمة التوظيف تطابق المسميات.</span></div></li>
+      <li><div><b>اسم جهة العمل</b> <span>— «شركة صغيرة» ليست اسماً، فيُحذف المقطع كاملاً.</span></div></li>
+      <li><div><b>اسم الجامعة والدرجة</b> <span>— اكتب الدرجة كاملة: «بكالوريوس علوم حاسب» لا «حاسب».</span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>الأرقام لا تظهر إلا إذا كتبتها</h2>
+    <p class="sub">
+      وهي أقوى ما في السيرة. أي إنجاز تقدر تقيسه، قِسه: نسبة، مبلغ، عدد
+      أشخاص، وقت وفّرته، حجم تعاملت معه.
+    </p>
+    <div class="note">
+      <p><b>بدل:</b> «حسّنت عمليات المستودع»</p>
+      <p><b>اكتب:</b> «قلّلت وقت جرد المستودع من ٣ أيام إلى يوم واحد، وأدرت فريق ١٢ موظف»</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>المهارات: اذكرها صراحة</h2>
+    <p class="sub">
+      البوت لا يستنتج مهاراتك من تخصصك. خريج محاسبة لا يعني تلقائياً أنه
+      يتقن SAP. اكتب كل أداة ونظام ومنهجية تعرفها فعلاً، بأسمائها الرسمية.
+    </p>
+    <div class="note">
+      <p style="margin-bottom:.6rem">
+        <b>مثال جيد:</b> SAP، Excel، تحليل بيانات، IFRS، ضريبة القيمة المضافة،
+        العمل الجماعي، التفاوض
+      </p>
+      <p style="color:var(--slate);font-size:.92rem">
+        المهارات الشخصية (العمل الجماعي، التواصل) تنحفظ وتظهر بقسم خاص —
+        بس لازم تكتبها، ما تُفترض.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>اذكر مستوى لغتك</h2>
+    <p class="sub">
+      «عربي، إنجليزي» يطلع اسمين بلا مستوى. أضف المستوى ليظهر:
+      لغتي الأم / طليق / متقدم / متوسط / مبتدئ.
+    </p>
+    <div class="compare">
+      <div class="cell in">
+        <p class="cell-label">بدل</p>
+        <p class="typed">عربي، إنجليزي</p>
+      </div>
+      <div class="cell in">
+        <p class="cell-label">اكتب</p>
+        <p class="typed">عربي لغتي الأم، إنجليزي طليق</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ألصق الوصف الوظيفي</h2>
+    <p class="sub">
+      خطوة يتجاهلها أكثر الناس، وهي أكثر ما يرفع فرصتك. لما تضيف وصف الوظيفة
+      اللي تقدّم عليها:
+    </p>
+    <ul class="cmds">
+      <li><code>/match_score</code> <span>يعطيك نسبة تطابق، والكلمات المفتاحية الناقصة</span></li>
+      <li><code>/cover_letter</code> <span>يكتب رسالة تقديم مربوطة بالوظيفة نفسها</span></li>
+    </ul>
+    <p class="why" style="margin-top:1.25rem">
+      وسيرتك تتوجّه للوظيفة بدل أن تكون عامة — وهذا الفرق بين المرور من الفلتر
+      والتوقف عنده.
+    </p>
+  </section>
+
+  <section>
+    <h2>أخطاء تضعف سيرتك</h2>
+    <ul class="mistakes">
+      <li><div><b>كلمة أو كلمتين بالحقل</b> <span>— «برمجة» أو «مشروع» لا تكفي لبناء سطر. اكتب جملة تشرح ما سويته.</span></div></li>
+      <li><div><b>نسخ مسمّى الوظيفة كوصف</b> <span>— اكتب ماذا فعلت فعلاً، لا ما يُفترض أن يفعله من يحمل المسمّى.</span></div></li>
+      <li><div><b>ترك حقول فاضية على أمل أن يملأها</b> <span>— الفاضي يبقى فاضياً. الحقل الذي لا يخصك احذفه، والذي يخصك اكتبه.</span></div></li>
+      <li><div><b>مبالغات بلا أساس</b> <span>— «خبير» و«متميز» تُحذف. الأرقام والأدوات هي التي تبقى.</span></div></li>
+      <li><div><b>عدم المراجعة قبل التوليد</b> <span>— شاشة المراجعة موجودة لسبب. دقيقة فيها توفّر إعادة توليد كاملة.</span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>بعد ما تجهز سيرتك</h2>
+    <ul class="cmds">
+      <li><code>/design</code> <span>ثلاثة تصاميم وستة خطوط، بمعاينة فورية</span></li>
+      <li><code>/edit_cv</code> <span>تعديل حقل واحد بسرعة</span></li>
+      <li><code>/track_job</code> <span>سجّل الوظائف اللي قدّمت عليها وتابع حالتها</span></li>
+      <li><code>/plans</code> <span>حالة اشتراكك والمتبقي لك</span></li>
+    </ul>
+    <div class="note" style="margin-top:1.5rem">
+      <p style="margin-bottom:.5rem"><b>كل التصاميم مقروءة بأنظمة التوظيف.</b></p>
+      <p style="color:var(--slate);font-size:.95rem;margin:0">
+        عمود واحد، بلا جداول ولا أيقونات ولا صور — وهذي بالضبط ما يفشل عندها
+        فلتر التوظيف في قراءة السيرة.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      أول سيرة مجاناً بلا اشتراك. بياناتك تُحذف كاملة متى طلبت بـ
+      <code>/delete_my_data</code>.
+    </p>
+  </footer>
+
+</div>
+</div>
