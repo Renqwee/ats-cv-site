@@ -71,6 +71,14 @@
 
   * { box-sizing: border-box; }
 
+  /* الخلفية على الجذر لا على الحاوية: خلفية موضوعة على div داخلي تترك
+     هوامش الصفحة بلون المستند الافتراضي، فتبان كإطار أبيض حول المحتوى. */
+  html, body {
+    background: var(--paper);
+    margin: 0;
+    padding: 0;
+  }
+
   .page {
     direction: rtl;
     background: var(--paper);
@@ -78,6 +86,7 @@
     font-family: var(--sans);
     font-size: 17px;
     line-height: 1.75;
+    min-height: 100vh;
     margin: 0;
     padding: 0 1.25rem 5rem;
   }
